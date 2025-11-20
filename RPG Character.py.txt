@@ -1,0 +1,28 @@
+full_dot = '●'
+empty_dot = '○'
+
+def create_character(name, strength, intelligence, charisma):
+    # Validate character name
+    if not isinstance(name, str):
+        return "The character name should be a string"
+    if len(name) > 10:
+        return "The character name is too long"
+    if ' ' in name:
+        return "The character name should not contain spaces"
+
+    # Validate stats
+    if not all(isinstance(stat, int) for stat in [strength, intelligence, charisma]):
+        return "All stats should be integers"
+    if not all(1 <= stat for stat in [strength, intelligence, charisma]):
+        return "All stats should be no less than 1"
+    if not all(stat <= 4 for stat in [strength, intelligence, charisma]):
+        return "All stats should be no more than 4"
+    if strength + intelligence + charisma != 7:
+        return "The character should start with 7 points"
+
+    # Create the output string
+    result = [name]
+    for label, stat in zip(["STR", "INT", "CHA"], [strength, intelligence, charisma]):
+        result.append(f"{label} {'●' * stat}{'○' * (10 - stat)}")
+
+    return "\n".join(result)
